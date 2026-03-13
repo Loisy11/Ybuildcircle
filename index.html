@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildCircle ⭕️ — Design. Product. AI.</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAFAF7;
+    --ink: #1A1A18;
+    --muted: #6B6B65;
+    --border: #E5E5DF;
+    --design: #6B2D8B;
+    --product: #1A6B3C;
+    --ai: #1A3F6B;
+    --accent: #FF4D00;
+    --card-bg: #F4F4F0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(250,250,247,0.93); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.35rem; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.82rem; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta { background: var(--ink); color: var(--cream) !important; padding: 0.5rem 1.2rem; border-radius: 100px; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--accent) !important; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 7rem 4rem 4rem; gap: 4rem; }
+  .hero-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; opacity: 0; animation: fadeUp 0.6s 0.2s forwards; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(3rem, 5.5vw, 5.5rem); line-height: 1.05; margin-bottom: 1.4rem; opacity: 0; animation: fadeUp 0.7s 0.35s forwards; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub { font-size: 0.95rem; color: var(--muted); font-weight: 300; max-width: 440px; line-height: 1.8; margin-bottom: 2.2rem; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; opacity: 0; animation: fadeUp 0.7s 0.65s forwards; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--ink); color: var(--cream); padding: 0.85rem 1.8rem; border-radius: 100px; font-size: 0.88rem; font-weight: 600; font-family: 'Poppins', sans-serif; text-decoration: none; transition: all 0.25s; }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-secondary { font-size: 0.85rem; color: var(--muted); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--border); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; }
+  .btn-secondary:hover { color: var(--ink); border-color: var(--ink); }
+  .hero-visual { display: flex; justify-content: center; align-items: center; opacity: 0; animation: fadeIn 1s 0.5s forwards; }
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); opacity: 0; animation: fadeUp 0.7s 0.8s forwards; }
+  .stat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.2rem; font-weight: 500; }
+  .stat-value { font-family: 'DM Serif Display', serif; font-size: 1.7rem; }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 0.8rem; }
+  .section-sub { color: var(--muted); font-size: 0.9rem; font-weight: 300; max-width: 480px; line-height: 1.8; margin-bottom: 3rem; }
+
+  /* TRACKS */
+  .tracks { background: var(--ink); color: var(--cream); }
+  .tracks .section-label { color: rgba(255,255,255,0.35); }
+  .tracks .section-title { color: var(--cream); }
+  .tracks .section-sub { color: rgba(255,255,255,0.45); }
+  .tracks-header { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: end; margin-bottom: 3rem; }
+  .tracks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; }
+  .track-card { background: #1C1C1A; padding: 2.5rem; transition: background 0.3s; }
+  .track-card:hover { background: #232321; }
+  .track-illus { margin-bottom: 1.5rem; }
+  .track-color-bar { width: 28px; height: 3px; border-radius: 2px; margin-bottom: 1rem; }
+  .track-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; margin-bottom: 0.7rem; color: var(--cream); }
+  .track-card p { font-size: 0.83rem; color: rgba(255,255,255,0.45); line-height: 1.75; margin-bottom: 1.5rem; font-weight: 300; }
+  .track-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pill { font-size: 0.68rem; font-weight: 500; padding: 0.28rem 0.65rem; border-radius: 100px; border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); letter-spacing: 0.02em; }
+
+  /* HOW IT WORKS */
+  .how { background: var(--cream); }
+  .how-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .steps { display: flex; flex-direction: column; gap: 2rem; }
+  .step { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .step-num-badge { width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--cream); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .step h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .step p { font-size: 0.83rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+  /* RESOURCES */
+  .resources { background: var(--card-bg); }
+  .resources-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+  .resource-track-card {
+    background: white; border: 1.5px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+    text-decoration: none; color: var(--ink);
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .resource-track-card::after {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: var(--tc); border-radius: 20px 20px 0 0;
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .resource-track-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); border-color: transparent; }
+  .resource-track-card:hover::after { transform: scaleX(1); }
+
+  .rtc-top { display: flex; align-items: center; justify-content: space-between; }
+  .rtc-emoji { font-size: 2rem; }
+  .rtc-arrow {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #F4F4F0; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--muted); transition: all 0.25s;
+  }
+  .resource-track-card:hover .rtc-arrow { background: var(--tc); color: white; }
+
+  .resource-track-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--tc); }
+  .resource-track-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; font-weight: 300; flex-grow: 1; }
+
+  .rtc-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .rtc-pills span { font-size: 0.68rem; font-weight: 500; padding: 0.25rem 0.6rem; border-radius: 100px; background: #F4F4F0; color: var(--muted); }
+
+  .rtc-count { font-size: 0.78rem; font-weight: 600; color: var(--tc); margin-top: 0.5rem; }
+
+  /* JOIN */
+  .join { background: var(--ink); color: var(--cream); text-align: center; padding: 7rem 4rem; display: flex; flex-direction: column; align-items: center; }
+  .join .section-label { color: rgba(255,255,255,0.35); }
+  .join .section-title { color: var(--cream); max-width: 600px; }
+  .join .section-sub { color: rgba(255,255,255,0.45); text-align: center; margin: 0 auto 2.5rem; }
+  .join-illus { margin-bottom: 2.5rem; }
+  .whatsapp-btn { display: inline-flex; align-items: center; gap: 0.7rem; background: #25D366; color: white; padding: 1rem 2.2rem; border-radius: 100px; font-size: 0.95rem; font-weight: 600; font-family: 'Poppins', sans-serif; text-decoration: none; box-shadow: 0 8px 32px rgba(37,211,102,0.25); transition: all 0.25s; }
+  .whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(37,211,102,0.35); }
+  .wa-icon { width: 20px; height: 20px; fill: white; flex-shrink: 0; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 1.8rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.78rem; color: var(--muted); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s, transform 0.65s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .tracks-header, .tracks-grid, .resources-grid, .how-inner { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">BuildCircle ⭕️</a>
+  <ul class="nav-links">
+    <li><a href="#tracks">Tracks</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="https://chat.whatsapp.com/Djtyl4bb6zZBQGSqWdEbzn?mode=hqctcli" target="_blank" class="nav-cta">Join Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">A Community for Builders</p>
+    <h1>Where <em>builders</em><br>become creators</h1>
+    <p class="hero-sub">BuildCircle is a WhatsApp community for people learning Design, Product, and AI — through weekly challenges, expert sessions, and real projects.</p>
+    <div class="hero-actions">
+      <a href="https://chat.whatsapp.com/Djtyl4bb6zZBQGSqWdEbzn?mode=hqctcli" target="_blank" class="btn-primary">
+        <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Join BuildCircle
+      </a>
+      <a href="#tracks" class="btn-secondary">Explore tracks ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div><p class="stat-label">Tracks</p><p class="stat-value">3</p></div>
+      <div><p class="stat-label">Challenges</p><p class="stat-value">12</p></div>
+      <div><p class="stat-label">Duration</p><p class="stat-value">3 Mo</p></div>
+      <div><p class="stat-label">Cost</p><p class="stat-value">Free</p></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <svg width="460" height="460" viewBox="0 0 460 460" fill="none">
+      <circle cx="230" cy="230" r="210" stroke="#E5E5DF" stroke-width="1.5"/>
+      <circle cx="230" cy="230" r="160" stroke="#E5E5DF" stroke-width="1" stroke-dasharray="4 6"/>
+      <rect x="50" y="80" width="148" height="175" rx="16" fill="white" stroke="#E5E5DF" stroke-width="1.5"/>
+      <rect x="50" y="80" width="148" height="44" rx="16" fill="#6B2D8B"/>
+      <rect x="50" y="108" width="148" height="16" fill="#6B2D8B"/>
+      <text x="124" y="107" text-anchor="middle" font-family="Poppins" font-size="11" font-weight="600" fill="white">🎨 Design</text>
+      <rect x="66" y="140" width="80" height="5" rx="2.5" fill="#E5E5DF"/>
+      <rect x="66" y="153" width="110" height="5" rx="2.5" fill="#E5E5DF"/>
+      <rect x="66" y="166" width="65" height="5" rx="2.5" fill="#E5E5DF"/>
+      <rect x="66" y="185" width="52" height="18" rx="9" fill="#F5F0FA"/>
+      <rect x="124" y="185" width="52" height="18" rx="9" fill="#F5F0FA"/>
+      <rect x="66" y="209" width="72" height="18" rx="9" fill="#F5F0FA"/>
+      <text x="92" y="198" text-anchor="middle" font-family="Poppins" font-size="8" fill="#6B2D8B" font-weight="500">Figma</text>
+      <text x="150" y="198" text-anchor="middle" font-family="Poppins" font-size="8" fill="#6B2D8B" font-weight="500">UX</text>
+      <text x="102" y="222" text-anchor="middle" font-family="Poppins" font-size="8" fill="#6B2D8B" font-weight="500">Branding</text>
+      <rect x="265" y="60" width="148" height="170" rx="16" fill="white" stroke="#E5E5DF" stroke-width="1.5"/>
+      <rect x="265" y="60" width="148" height="44" rx="16" fill="#1A6B3C"/>
+      <rect x="265" y="88" width="148" height="16" fill="#1A6B3C"/>
+      <text x="339" y="87" text-anchor="middle" font-family="Poppins" font-size="11" font-weight="600" fill="white">📦 Product</text>
+      <rect x="281" y="120" width="80" height="5" rx="2.5" fill="#E5E5DF"/>
+      <rect x="281" y="133" width="116" height="5" rx="2.5" fill="#E5E5DF"/>
+      <rect x="281" y="146" width="60" height="5" rx="2.5" fill="#E5E5DF"/>
+      <rect x="281" y="165" width="48" height="18" rx="9" fill="#F0F7F3"/>
+      <rect x="335" y="165" width="60" height="18" rx="9" fill="#F0F7F3"/>
+      <rect x="281" y="189" width="70" height="18" rx="9" fill="#F0F7F3"/>
+      <text x="305" y="178" text-anchor="middle" font-family="Poppins" font-size="8" fill="#1A6B3C" font-weight="500">PRDs</text>
+      <text x="365" y="178" text-anchor="middle" font-family="Poppins" font-size="8" fill="#1A6B3C" font-weight="500">Roadmaps</text>
+      <text x="316" y="202" text-anchor="middle" font-family="Poppins" font-size="8" fill="#1A6B3C" font-weight="500">Strategy</text>
+      <rect x="145" y="288" width="172" height="148" rx="16" fill="white" stroke="#E5E5DF" stroke-width="1.5"/>
+      <rect x="145" y="288" width="172" height="44" rx="16" fill="#1A3F6B"/>
+      <rect x="145" y="316" width="172" height="16" fill="#1A3F6B"/>
+      <text x="231" y="315" text-anchor="middle" font-family="Poppins" font-size="11" font-weight="600" fill="white">🤖 AI Track</text>
+      <rect x="161" y="348" width="90" height="5" rx="2.5" fill="#E5E5DF"/>
+      <rect x="161" y="361" width="140" height="5" rx="2.5" fill="#E5E5DF"/>
+      <rect x="161" y="378" width="68" height="18" rx="9" fill="#EEF2F8"/>
+      <rect x="235" y="378" width="70" height="18" rx="9" fill="#EEF2F8"/>
+      <rect x="161" y="402" width="58" height="18" rx="9" fill="#EEF2F8"/>
+      <text x="195" y="391" text-anchor="middle" font-family="Poppins" font-size="8" fill="#1A3F6B" font-weight="500">Prompting</text>
+      <text x="270" y="391" text-anchor="middle" font-family="Poppins" font-size="8" fill="#1A3F6B" font-weight="500">Claude Code</text>
+      <text x="190" y="415" text-anchor="middle" font-family="Poppins" font-size="8" fill="#1A3F6B" font-weight="500">Automation</text>
+      <circle cx="230" cy="230" r="30" fill="white" stroke="#E5E5DF" stroke-width="1.5"/>
+      <text x="230" y="238" text-anchor="middle" font-size="24">⭕️</text>
+      <line x1="198" y1="205" x2="215" y2="232" stroke="#E5E5DF" stroke-width="1" stroke-dasharray="3 4"/>
+      <line x1="265" y1="195" x2="250" y2="225" stroke="#E5E5DF" stroke-width="1" stroke-dasharray="3 4"/>
+      <line x1="231" y1="260" x2="231" y2="288" stroke="#E5E5DF" stroke-width="1" stroke-dasharray="3 4"/>
+    </svg>
+  </div>
+</section>
+
+<!-- TRACKS -->
+<section class="tracks" id="tracks">
+  <div class="tracks-header">
+    <div>
+      <p class="section-label reveal">What we build</p>
+      <h2 class="section-title reveal">Three tracks.<br>One community.</h2>
+    </div>
+    <p class="section-sub reveal">Pick the track that matches your goals — or follow all three. Every track runs on the same weekly rhythm: learn, build, share, repeat.</p>
+  </div>
+  <div class="tracks-grid reveal">
+    <div class="track-card">
+      <div class="track-illus">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><rect width="52" height="52" rx="13" fill="#6B2D8B" fill-opacity="0.15"/><rect x="13" y="17" width="26" height="18" rx="4" stroke="#6B2D8B" stroke-width="1.8"/><circle cx="26" cy="26" r="5" stroke="#6B2D8B" stroke-width="1.8"/><line x1="13" y1="26" x2="21" y2="26" stroke="#6B2D8B" stroke-width="1.8"/><line x1="31" y1="26" x2="39" y2="26" stroke="#6B2D8B" stroke-width="1.8"/><line x1="26" y1="35" x2="26" y2="40" stroke="#6B2D8B" stroke-width="1.8"/><rect x="20" y="39" width="12" height="4" rx="2" fill="#6B2D8B"/></svg>
+      </div>
+      <div class="track-color-bar" style="background:#6B2D8B;"></div>
+      <h3>Design</h3>
+      <p>From typography and colour theory to UX flows and real-world portfolio pieces. Build the eye and hand of a professional designer over 3 months.</p>
+      <div class="track-pills"><span class="pill">Figma</span><span class="pill">UX Research</span><span class="pill">Branding</span><span class="pill">Prototyping</span><span class="pill">Portfolio</span></div>
+    </div>
+    <div class="track-card">
+      <div class="track-illus">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><rect width="52" height="52" rx="13" fill="#1A6B3C" fill-opacity="0.15"/><rect x="12" y="19" width="28" height="16" rx="3" stroke="#1A6B3C" stroke-width="1.8"/><line x1="12" y1="25" x2="40" y2="25" stroke="#1A6B3C" stroke-width="1.3"/><rect x="17" y="28" width="7" height="4" rx="1" fill="#1A6B3C" fill-opacity="0.35"/><rect x="28" y="28" width="7" height="4" rx="1" fill="#1A6B3C"/><line x1="26" y1="35" x2="26" y2="40" stroke="#1A6B3C" stroke-width="1.8"/><line x1="18" y1="40" x2="34" y2="40" stroke="#1A6B3C" stroke-width="1.8"/><circle cx="38" cy="15" r="5" fill="#1A6B3C"/><line x1="38" y1="12" x2="38" y2="18" stroke="white" stroke-width="1.5"/><line x1="35" y1="15" x2="41" y2="15" stroke="white" stroke-width="1.5"/></svg>
+      </div>
+      <div class="track-color-bar" style="background:#1A6B3C;"></div>
+      <h3>Product</h3>
+      <p>Learn how to think like a PM — from writing PRDs and user stories to roadmaps, metrics, and shipping real product ideas that solve real problems.</p>
+      <div class="track-pills"><span class="pill">PRDs</span><span class="pill">Roadmaps</span><span class="pill">User Research</span><span class="pill">KPIs</span><span class="pill">Strategy</span></div>
+    </div>
+    <div class="track-card">
+      <div class="track-illus">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><rect width="52" height="52" rx="13" fill="#1A3F6B" fill-opacity="0.15"/><rect x="15" y="15" width="22" height="22" rx="6" stroke="#1A3F6B" stroke-width="1.8"/><circle cx="26" cy="26" r="4.5" fill="#1A3F6B" fill-opacity="0.25" stroke="#1A3F6B" stroke-width="1.5"/><line x1="26" y1="9" x2="26" y2="15" stroke="#1A3F6B" stroke-width="1.8"/><line x1="26" y1="37" x2="26" y2="43" stroke="#1A3F6B" stroke-width="1.8"/><line x1="9" y1="26" x2="15" y2="26" stroke="#1A3F6B" stroke-width="1.8"/><line x1="37" y1="26" x2="43" y2="26" stroke="#1A3F6B" stroke-width="1.8"/><circle cx="26" cy="9" r="2.2" fill="#1A3F6B"/><circle cx="26" cy="43" r="2.2" fill="#1A3F6B"/><circle cx="9" cy="26" r="2.2" fill="#1A3F6B"/><circle cx="43" cy="26" r="2.2" fill="#1A3F6B"/></svg>
+      </div>
+      <div class="track-color-bar" style="background:#1A3F6B;"></div>
+      <h3>AI</h3>
+      <p>From prompt engineering to building AI-powered tools. Learn how to use, apply, and build with AI in a practical, hands-on way — no coding experience needed.</p>
+      <div class="track-pills"><span class="pill">Prompt Engineering</span><span class="pill">Claude Code</span><span class="pill">Automation</span><span class="pill">AI Ethics</span><span class="pill">Build</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <p class="section-label reveal">The rhythm</p>
+  <h2 class="section-title reveal">How BuildCircle works</h2>
+  <div class="how-inner">
+    <div class="steps reveal">
+      <div class="step"><div class="step-num-badge">01</div><div><h4>Monday — Challenge Drops</h4><p>Every Monday the admin posts that week's theme, challenge, and resources in the WhatsApp group.</p></div></div>
+      <div class="step"><div class="step-num-badge">02</div><div><h4>Midweek — Learn & Build</h4><p>Members use the resources, follow the tutorial, and work on their challenge at their own pace.</p></div></div>
+      <div class="step"><div class="step-num-badge">03</div><div><h4>Friday — Share Your Work</h4><p>Post your submission in the group. Get feedback, react to others, and grow from the community.</p></div></div>
+      <div class="step"><div class="step-num-badge">04</div><div><h4>Monthly — Guest Session</h4><p>Every month a real practitioner joins for a live WhatsApp voice Q&A.</p></div></div>
+    </div>
+    <div class="reveal" style="display:flex;justify-content:center;">
+      <svg width="320" height="310" viewBox="0 0 320 310" fill="none">
+        <rect x="20" y="30" width="280" height="270" rx="18" fill="white" stroke="#E5E5DF" stroke-width="1.5"/>
+        <rect x="20" y="30" width="280" height="58" rx="18" fill="#1A1A18"/>
+        <rect x="20" y="70" width="280" height="18" fill="#1A1A18"/>
+        <text x="160" y="66" text-anchor="middle" font-family="Poppins" font-size="13" font-weight="600" fill="white">BuildCircle Weekly</text>
+        <text x="58" y="108" text-anchor="middle" font-family="Poppins" font-size="8.5" fill="#6B6B65" font-weight="500">MON</text>
+        <text x="100" y="108" text-anchor="middle" font-family="Poppins" font-size="8.5" fill="#6B6B65" font-weight="500">TUE</text>
+        <text x="142" y="108" text-anchor="middle" font-family="Poppins" font-size="8.5" fill="#6B6B65" font-weight="500">WED</text>
+        <text x="184" y="108" text-anchor="middle" font-family="Poppins" font-size="8.5" fill="#6B6B65" font-weight="500">THU</text>
+        <text x="226" y="108" text-anchor="middle" font-family="Poppins" font-size="8.5" fill="#6B6B65" font-weight="500">FRI</text>
+        <text x="268" y="108" text-anchor="middle" font-family="Poppins" font-size="8.5" fill="#6B6B65" font-weight="500">SAT</text>
+        <rect x="38" y="120" width="40" height="40" rx="12" fill="#FF4D00"/>
+        <text x="58" y="136" text-anchor="middle" font-size="14">📌</text>
+        <text x="58" y="151" text-anchor="middle" font-family="Poppins" font-size="9" fill="white" font-weight="600">1</text>
+        <text x="100" y="145" text-anchor="middle" font-family="Poppins" font-size="13" fill="#1A1A18">2</text>
+        <text x="142" y="145" text-anchor="middle" font-family="Poppins" font-size="13" fill="#1A1A18">3</text>
+        <text x="184" y="145" text-anchor="middle" font-family="Poppins" font-size="13" fill="#1A1A18">4</text>
+        <rect x="206" y="120" width="40" height="40" rx="12" fill="#1A6B3C" fill-opacity="0.12"/>
+        <text x="226" y="136" text-anchor="middle" font-size="14">🚀</text>
+        <text x="226" y="151" text-anchor="middle" font-family="Poppins" font-size="9" fill="#1A6B3C" font-weight="600">5</text>
+        <text x="268" y="145" text-anchor="middle" font-family="Poppins" font-size="13" fill="#1A1A18">6</text>
+        <text x="58" y="195" text-anchor="middle" font-family="Poppins" font-size="13" fill="#1A1A18">8</text>
+        <text x="100" y="195" text-anchor="middle" font-family="Poppins" font-size="13" fill="#1A1A18">9</text>
+        <text x="142" y="195" text-anchor="middle" font-family="Poppins" font-size="13" fill="#1A1A18">10</text>
+        <text x="184" y="195" text-anchor="middle" font-family="Poppins" font-size="13" fill="#1A1A18">11</text>
+        <text x="226" y="195" text-anchor="middle" font-family="Poppins" font-size="13" fill="#1A1A18">12</text>
+        <rect x="36" y="216" width="248" height="30" rx="8" fill="#FF4D00" fill-opacity="0.08"/>
+        <text x="160" y="235" text-anchor="middle" font-family="Poppins" font-size="9" fill="#FF4D00" font-weight="600">📅 Challenge drops every Monday 8am</text>
+        <rect x="36" y="252" width="248" height="30" rx="8" fill="#1A6B3C" fill-opacity="0.08"/>
+        <text x="160" y="271" text-anchor="middle" font-family="Poppins" font-size="9" fill="#1A6B3C" font-weight="600">🚀 Share your work every Friday</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="resources" id="resources">
+  <p class="section-label reveal">Free resources</p>
+  <h2 class="section-title reveal">Everything you need<br>to get started</h2>
+  <p class="section-sub reveal">Hand-picked tools and learning materials for every track. Click a track to explore the full resource hub.</p>
+  <div class="resources-grid reveal">
+    <a href="resources.html?track=design" class="resource-track-card" style="--tc:#6B2D8B;">
+      <h3>Design Resources</h3>
+      <p>Figma, colour tools, UX guides, typography, accessibility, and portfolio inspiration — all free.</p>
+      <div class="rtc-pills"><span>Figma</span><span>Coolors</span><span>NNGroup</span><span>Behance</span></div>
+      <div class="rtc-count">12 resources →</div>
+    </a>
+    <a href="resources.html?track=product" class="resource-track-card" style="--tc:#1A6B3C;">
+      <h3>Product Resources</h3>
+      <p>PRD templates, prioritisation frameworks, PM newsletters, roadmap tools and research guides.</p>
+      <div class="rtc-pills"><span>Lenny's</span><span>RICE</span><span>AARRR</span><span>Linear</span></div>
+      <div class="rtc-count">12 resources →</div>
+    </a>
+    <a href="resources.html?track=ai" class="resource-track-card" style="--tc:#1A3F6B;">
+      <h3>AI Resources</h3>
+      <p>Prompting guides, Claude Code, automation tools, AI ethics, and African AI communities.</p>
+      <div class="rtc-pills"><span>Claude</span><span>Prompting</span><span>Make</span><span>Zindi</span></div>
+      <div class="rtc-count">13 resources →</div>
+    </a>
+  </div>
+</section>
+
+<!-- JOIN CTA -->
+<section class="join" id="join">
+  <div class="join-illus reveal">
+    <svg width="220" height="130" viewBox="0 0 220 130" fill="none">
+      <circle cx="60" cy="50" r="24" fill="#6B2D8B" fill-opacity="0.15"/>
+      <circle cx="60" cy="42" r="11" fill="#6B2D8B" fill-opacity="0.45"/>
+      <path d="M36 72 Q60 60 84 72" stroke="#6B2D8B" stroke-width="2" fill="none" stroke-opacity="0.4"/>
+      <circle cx="110" cy="44" r="28" fill="#1A3F6B" fill-opacity="0.15"/>
+      <circle cx="110" cy="35" r="13" fill="#1A3F6B" fill-opacity="0.5"/>
+      <path d="M82 68 Q110 55 138 68" stroke="#1A3F6B" stroke-width="2" fill="none" stroke-opacity="0.4"/>
+      <circle cx="160" cy="50" r="24" fill="#1A6B3C" fill-opacity="0.15"/>
+      <circle cx="160" cy="42" r="11" fill="#1A6B3C" fill-opacity="0.45"/>
+      <path d="M136 72 Q160 60 184 72" stroke="#1A6B3C" stroke-width="2" fill="none" stroke-opacity="0.4"/>
+      <circle cx="192" cy="32" r="16" fill="#FF4D00" fill-opacity="0.12"/>
+      <line x1="192" y1="25" x2="192" y2="39" stroke="#FF4D00" stroke-width="2.5"/>
+      <line x1="185" y1="32" x2="199" y2="32" stroke="#FF4D00" stroke-width="2.5"/>
+      <rect x="55" y="88" width="110" height="32" rx="16" fill="#25D366" fill-opacity="0.15"/>
+      <text x="110" y="108" text-anchor="middle" font-family="Poppins" font-size="10" fill="#25D366" font-weight="600">Join the community</text>
+    </svg>
+  </div>
+  <p class="section-label reveal">Ready to build?</p>
+  <h2 class="section-title reveal">Join BuildCircle today.<br>It's completely free.</h2>
+  <p class="section-sub reveal">A growing community of designers, product thinkers, and AI builders. Your next project starts with one click.</p>
+  <a href="https://chat.whatsapp.com/Djtyl4bb6zZBQGSqWdEbzn?mode=hqctcli" target="_blank" class="whatsapp-btn reveal">
+    <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Join on WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 BuildCircle ⭕️ — Design. Product. AI.</p>
+  <p>Built with purpose. Free forever.</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

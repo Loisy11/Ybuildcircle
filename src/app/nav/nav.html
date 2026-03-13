@@ -1,0 +1,16 @@
+<nav>
+  <a routerLink="/" class="nav-logo">BuildCircle ⭕️</a>
+
+  @if (isResourcesPage()) {
+    <a routerLink="/" class="nav-back">← Back to home</a>
+  } @else {
+    <ul class="nav-links">
+      <li><a href="#tracks">Tracks</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a routerLink="/resources">Resources</a></li>
+      <li>
+        <a [href]="whatsappUrl" target="_blank" class="nav-cta">Join Now</a>
+      </li>
+    </ul>
+  }
+</nav>

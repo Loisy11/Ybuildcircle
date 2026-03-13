@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuildCircle ⭕️ — Resource Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAFAF7;
+    --ink: #1A1A18;
+    --muted: #6B6B65;
+    --border: #E5E5DF;
+    --design: #6B2D8B;
+    --product: #1A6B3C;
+    --ai: #1A3F6B;
+    --accent: #FF4D00;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--ink); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 4rem;
+    background: rgba(250,250,247,0.95); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--ink); text-decoration: none; }
+  .nav-back {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.82rem; font-weight: 500; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-back:hover { color: var(--ink); }
+
+  /* HERO */
+  .page-hero {
+    padding: 8rem 4rem 4rem;
+    background: var(--ink); color: white;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::after {
+    content: '⭕️';
+    position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+    font-size: 14rem; opacity: 0.06; pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+    opacity: 0; animation: fadeUp 0.5s 0.1s forwards;
+  }
+  .page-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1; margin-bottom: 1rem;
+    opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .page-hero p {
+    font-size: 0.95rem; color: rgba(255,255,255,0.5); font-weight: 300;
+    max-width: 500px; line-height: 1.8;
+    opacity: 0; animation: fadeUp 0.6s 0.3s forwards;
+  }
+
+  /* TRACK TABS */
+  .tab-bar {
+    position: sticky; top: 63px; z-index: 50;
+    background: white; border-bottom: 1px solid var(--border);
+    padding: 0 4rem;
+    display: flex; gap: 0; overflow-x: auto;
+  }
+  .tab-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 1.1rem 1.8rem;
+    font-size: 0.82rem; font-weight: 600; font-family: 'Poppins', sans-serif;
+    color: var(--muted); background: none; border: none;
+    border-bottom: 2.5px solid transparent;
+    cursor: pointer; transition: all 0.2s; white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn.active[data-track="design"] { color: var(--design); border-bottom-color: var(--design); }
+  .tab-btn.active[data-track="product"] { color: var(--product); border-bottom-color: var(--product); }
+  .tab-btn.active[data-track="ai"] { color: var(--ai); border-bottom-color: var(--ai); }
+  .tab-btn.active[data-track="all"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN CONTENT */
+  .content { padding: 3rem 4rem 6rem; }
+
+  /* TRACK SECTION */
+  .track-section { display: none; }
+  .track-section.active { display: block; }
+
+  .track-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2.5rem; padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .track-badge {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+  .track-header h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; }
+  .track-header p { font-size: 0.85rem; color: var(--muted); font-weight: 300; margin-top: 0.2rem; }
+
+  /* RESOURCE CARDS GRID */
+  .resource-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .resource-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 16px; padding: 1.5rem;
+    text-decoration: none; color: var(--ink);
+    display: flex; flex-direction: column; gap: 0.8rem;
+    transition: all 0.22s; position: relative; overflow: hidden;
+  }
+  .resource-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    opacity: 0; transition: opacity 0.22s;
+  }
+  .resource-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.07); border-color: transparent; }
+  .resource-card:hover::before { opacity: 1; }
+
+  .design-card::before { background: var(--design); }
+  .product-card::before { background: var(--product); }
+  .ai-card::before { background: var(--ai); }
+
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .card-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .card-arrow {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #F4F4F0; display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; flex-shrink: 0; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .resource-card:hover .card-arrow { background: var(--ink); color: white; }
+
+  .card-title { font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
+  .card-desc { font-size: 0.78rem; color: var(--muted); font-weight: 300; line-height: 1.6; }
+  .card-tag {
+    display: inline-block; font-size: 0.65rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem; border-radius: 100px;
+    margin-top: auto;
+  }
+
+  /* CATEGORY LABEL */
+  .category-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--muted);
+    margin: 2.5rem 0 1rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ALL VIEW */
+  .all-section { margin-bottom: 3rem; }
+  .all-section-header {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .all-section-header h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav, .tab-bar, .content, .page-hero { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .resource-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">BuildCircle ⭕️</a>
+  <a href="index.html" class="nav-back">← Back to home</a>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <p class="hero-eyebrow">Free for everyone</p>
+  <h1>Resource Hub</h1>
+  <p>Hand-picked tools, guides, and learning materials for every track — curated by the BuildCircle team. No paywalls, no fluff.</p>
+</div>
+
+<!-- TABS -->
+<div class="tab-bar">
+  <button class="tab-btn active" data-track="all" onclick="showTrack('all')">⭕️ All Resources</button>
+  <button class="tab-btn" data-track="design" onclick="showTrack('design')">🎨 Design</button>
+  <button class="tab-btn" data-track="product" onclick="showTrack('product')">📦 Product</button>
+  <button class="tab-btn" data-track="ai" onclick="showTrack('ai')">🤖 AI</button>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ALL VIEW -->
+  <div class="track-section active" id="section-all">
+    <!-- Design -->
+    <div class="all-section fade-in">
+      <div class="all-section-header">
+        <span style="font-size:1.6rem;">🎨</span>
+        <h3 style="color:var(--design);">Design</h3>
+      </div>
+      <div class="resource-grid" id="all-design-grid"></div>
+    </div>
+    <!-- Product -->
+    <div class="all-section fade-in">
+      <div class="all-section-header">
+        <span style="font-size:1.6rem;">📦</span>
+        <h3 style="color:var(--product);">Product</h3>
+      </div>
+      <div class="resource-grid" id="all-product-grid"></div>
+    </div>
+    <!-- AI -->
+    <div class="all-section fade-in">
+      <div class="all-section-header">
+        <span style="font-size:1.6rem;">🤖</span>
+        <h3 style="color:var(--ai);">AI</h3>
+      </div>
+      <div class="resource-grid" id="all-ai-grid"></div>
+    </div>
+  </div>
+
+  <!-- DESIGN VIEW -->
+  <div class="track-section" id="section-design">
+    <div class="track-header fade-in">
+      <div class="track-badge" style="background:#6B2D8B22;">🎨</div>
+      <div>
+        <h2 style="color:var(--design);">Design Resources</h2>
+        <p>Tools and guides for visual design, UX, branding, and portfolio building</p>
+      </div>
+    </div>
+    <p class="category-label">Tools</p>
+    <div class="resource-grid" id="design-tools-grid"></div>
+    <p class="category-label">Learning</p>
+    <div class="resource-grid" id="design-learning-grid"></div>
+    <p class="category-label">Inspiration</p>
+    <div class="resource-grid" id="design-inspiration-grid"></div>
+  </div>
+
+  <!-- PRODUCT VIEW -->
+  <div class="track-section" id="section-product">
+    <div class="track-header fade-in">
+      <div class="track-badge" style="background:#1A6B3C22;">📦</div>
+      <div>
+        <h2 style="color:var(--product);">Product Resources</h2>
+        <p>Frameworks, templates, and guides for aspiring and practising product managers</p>
+      </div>
+    </div>
+    <p class="category-label">Frameworks</p>
+    <div class="resource-grid" id="product-frameworks-grid"></div>
+    <p class="category-label">Templates</p>
+    <div class="resource-grid" id="product-templates-grid"></div>
+    <p class="category-label">Learning</p>
+    <div class="resource-grid" id="product-learning-grid"></div>
+  </div>
+
+  <!-- AI VIEW -->
+  <div class="track-section" id="section-ai">
+    <div class="track-header fade-in">
+      <div class="track-badge" style="background:#1A3F6B22;">🤖</div>
+      <div>
+        <h2 style="color:var(--ai);">AI Resources</h2>
+        <p>From prompt engineering to building AI-powered products — everything you need to get started</p>
+      </div>
+    </div>
+    <p class="category-label">Get Started</p>
+    <div class="resource-grid" id="ai-started-grid"></div>
+    <p class="category-label">Build</p>
+    <div class="resource-grid" id="ai-build-grid"></div>
+    <p class="category-label">Community & Africa</p>
+    <div class="resource-grid" id="ai-community-grid"></div>
+  </div>
+
+</div>
+
+<script>
+const resources = {
+  design: {
+    tools: [
+      { title: "Figma", desc: "The industry-standard free design and prototyping tool. Start here.", icon: "✏️", tag: "Design Tool", url: "https://www.figma.com" },
+      { title: "Coolors", desc: "Generate beautiful colour palettes in seconds. Great for branding.", icon: "🎨", tag: "Colour", url: "https://coolors.co" },
+      { title: "Adobe Colour Wheel", desc: "Explore colour harmonies and build cohesive brand palettes.", icon: "🌈", tag: "Colour", url: "https://color.adobe.com" },
+      { title: "Adobe Firefly", desc: "AI-powered image generation tool built right into Adobe's suite.", icon: "🔥", tag: "AI for Design", url: "https://firefly.adobe.com" },
+      { title: "Canva AI", desc: "Design with AI-powered suggestions, image gen, and templates.", icon: "🖼️", tag: "AI for Design", url: "https://www.canva.com/ai-image-generator" },
+    ],
+    learning: [
+      { title: "Google Fonts", desc: "Free, open-source fonts for every project. Pair beautifully with Figma.", icon: "🔤", tag: "Typography", url: "https://fonts.google.com" },
+      { title: "Nielsen Norman Group", desc: "The gold standard for UX research articles and best practices.", icon: "📖", tag: "UX Research", url: "https://www.nngroup.com/articles" },
+      { title: "WCAG Accessibility Guidelines", desc: "Learn how to make your designs accessible for everyone.", icon: "♿", tag: "Accessibility", url: "https://www.w3.org/WAI/standards-guidelines/wcag" },
+      { title: "Figma Text Styles Tutorial", desc: "Master text styles and auto layout in Figma from scratch.", icon: "▶️", tag: "Tutorial", url: "https://www.youtube.com/watch?v=_pNVgxJOFMI" },
+      { title: "FigJam User Flow Template", desc: "Map user journeys visually with this free Figma template.", icon: "🗺️", tag: "Template", url: "https://www.figma.com/templates/user-flow-template" },
+    ],
+    inspiration: [
+      { title: "Behance", desc: "Discover world-class design portfolios and get inspired.", icon: "💼", tag: "Portfolio", url: "https://www.behance.net" },
+      { title: "Dribbble", desc: "A community of designers sharing screenshots of their work.", icon: "🏀", tag: "Inspiration", url: "https://dribbble.com" },
+    ]
+  },
+  product: {
+    frameworks: [
+      { title: "AARRR Metrics Framework", desc: "The pirate metrics framework: Acquisition, Activation, Retention, Referral, Revenue.", icon: "🏴‍☠️", tag: "Metrics", url: "https://www.productplan.com/glossary/aarrr-framework" },
+      { title: "RICE Prioritisation Framework", desc: "Score features by Reach, Impact, Confidence, Effort to prioritise your roadmap.", icon: "⚖️", tag: "Prioritisation", url: "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers" },
+      { title: "How to Write User Stories", desc: "Atlassian's guide to writing clear, effective user stories for your team.", icon: "📝", tag: "Agile", url: "https://www.atlassian.com/agile/project-management/user-stories" },
+      { title: "Design Critique Framework", desc: "Use 'I like / I wish / What if' to give and receive great design feedback.", icon: "💬", tag: "Feedback", url: "https://www.designbetter.co/design-thinking/feedback" },
+    ],
+    templates: [
+      { title: "PRD Template (Notion)", desc: "A ready-to-use Product Requirements Document template. Duplicate and go.", icon: "📄", tag: "Template", url: "https://www.notion.so/templates/product-requirements-document" },
+      { title: "Competitive Analysis Template", desc: "Map your competitors side-by-side with this structured Smartsheet template.", icon: "🗂️", tag: "Template", url: "https://www.smartsheet.com/competitive-analysis-template" },
+      { title: "Product Case Study Template", desc: "Structure your PM case studies professionally for interviews and portfolios.", icon: "📋", tag: "Template", url: "https://www.notion.so/templates/product-case-study" },
+      { title: "ProductPlan — Roadmap Tool", desc: "Build, share, and present beautiful product roadmaps.", icon: "🗺️", tag: "Tool", url: "https://www.productplan.com" },
+    ],
+    learning: [
+      { title: "Lenny's Newsletter", desc: "The best PM newsletter on the internet. Weekly insights from top PMs.", icon: "📬", tag: "Newsletter", url: "https://www.lennysnewsletter.com" },
+      { title: "Product School Free Courses", desc: "Free PM courses, webinars, and resources from Product School.", icon: "🎓", tag: "Course", url: "https://productschool.com/free-product-management-resources" },
+      { title: "SimilarWeb", desc: "Research any website's traffic, audience, and competitors for free.", icon: "🌐", tag: "Market Research", url: "https://www.similarweb.com" },
+      { title: "Linear", desc: "The tool engineering and PM teams use to plan, track and ship products.", icon: "⚡", tag: "Tool", url: "https://linear.app" },
+    ]
+  },
+  ai: {
+    started: [
+      { title: "Elements of AI", desc: "A free online course introducing AI basics. Perfect for complete beginners.", icon: "🧩", tag: "Free Course", url: "https://www.elementsofai.com" },
+      { title: "Learn Prompting", desc: "The most comprehensive free guide to prompt engineering on the internet.", icon: "📚", tag: "Prompting", url: "https://learnprompting.org" },
+      { title: "Anthropic Prompt Engineering Guide", desc: "Official guide from Anthropic on how to write great prompts for Claude.", icon: "🧠", tag: "Prompting", url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" },
+      { title: "There's An AI For That", desc: "The largest database of AI tools — find the right tool for any job.", icon: "🔍", tag: "AI Tools", url: "https://theresanaiforthat.com" },
+      { title: "Claude by Anthropic", desc: "A powerful, safe AI assistant. Use it for writing, coding, analysis, and more.", icon: "🤖", tag: "AI Assistant", url: "https://claude.ai" },
+    ],
+    build: [
+      { title: "Claude Code Docs", desc: "Official docs for Claude Code — build real projects in your terminal with AI.", icon: "💻", tag: "Claude Code", url: "https://docs.anthropic.com/en/docs/claude-code" },
+      { title: "Anthropic API Docs", desc: "Everything you need to start building apps powered by Claude's API.", icon: "🔌", tag: "API", url: "https://docs.anthropic.com" },
+      { title: "Make — Automation Tool", desc: "Build no-code automations connecting your favourite apps with AI.", icon: "⚙️", tag: "Automation", url: "https://www.make.com" },
+      { title: "n8n — Open Source Automation", desc: "Free, self-hostable workflow automation. Connect any tool to AI.", icon: "🔗", tag: "Automation", url: "https://n8n.io" },
+      { title: "Hugging Face", desc: "Explore and use thousands of open-source AI models for free.", icon: "🤗", tag: "AI Models", url: "https://huggingface.co" },
+      { title: "Replit", desc: "Build and run code in the browser. Great for AI projects without local setup.", icon: "🚀", tag: "Build", url: "https://replit.com" },
+    ],
+    community: [
+      { title: "Zindi — African AI Community", desc: "Africa's largest data science and AI competition platform. Build and compete.", icon: "🌍", tag: "Africa", url: "https://zindi.africa" },
+      { title: "AI4D Africa", desc: "AI research and projects focused on African development challenges.", icon: "🌐", tag: "Africa", url: "https://ai4d.ai" },
+      { title: "Anthropic AI Safety Research", desc: "Learn how Anthropic thinks about building safe and beneficial AI.", icon: "🛡️", tag: "AI Safety", url: "https://www.anthropic.com/research" },
+      { title: "UNESCO AI Ethics", desc: "Global guidelines for ethical and responsible use of AI.", icon: "⚖️", tag: "Ethics", url: "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics" },
+    ]
+  }
+};
+
+function getColor(track) {
+  return { design: '#6B2D8B', product: '#1A6B3C', ai: '#1A3F6B' }[track];
+}
+
+function createCard(item, track) {
+  const color = getColor(track);
+  return `
+    <a href="${item.url}" target="_blank" class="resource-card ${track}-card">
+      <div class="card-top">
+        <div class="card-icon" style="background:${color}18;">${item.icon}</div>
+        <div class="card-arrow">↗</div>
+      </div>
+      <div>
+        <div class="card-title">${item.title}</div>
+        <div class="card-desc">${item.desc}</div>
+      </div>
+      <span class="card-tag" style="background:${color}12;color:${color};">${item.tag}</span>
+    </a>
+  `;
+}
+
+function renderGrids() {
+  // All view
+  document.getElementById('all-design-grid').innerHTML = [...resources.design.tools, ...resources.design.learning, ...resources.design.inspiration].slice(0, 6).map(r => createCard(r, 'design')).join('');
+  document.getElementById('all-product-grid').innerHTML = [...resources.product.frameworks, ...resources.product.templates, ...resources.product.learning].slice(0, 6).map(r => createCard(r, 'product')).join('');
+  document.getElementById('all-ai-grid').innerHTML = [...resources.ai.started, ...resources.ai.build, ...resources.ai.community].slice(0, 6).map(r => createCard(r, 'ai')).join('');
+
+  // Design view
+  document.getElementById('design-tools-grid').innerHTML = resources.design.tools.map(r => createCard(r, 'design')).join('');
+  document.getElementById('design-learning-grid').innerHTML = resources.design.learning.map(r => createCard(r, 'design')).join('');
+  document.getElementById('design-inspiration-grid').innerHTML = resources.design.inspiration.map(r => createCard(r, 'design')).join('');
+
+  // Product view
+  document.getElementById('product-frameworks-grid').innerHTML = resources.product.frameworks.map(r => createCard(r, 'product')).join('');
+  document.getElementById('product-templates-grid').innerHTML = resources.product.templates.map(r => createCard(r, 'product')).join('');
+  document.getElementById('product-learning-grid').innerHTML = resources.product.learning.map(r => createCard(r, 'product')).join('');
+
+  // AI view
+  document.getElementById('ai-started-grid').innerHTML = resources.ai.started.map(r => createCard(r, 'ai')).join('');
+  document.getElementById('ai-build-grid').innerHTML = resources.ai.build.map(r => createCard(r, 'ai')).join('');
+  document.getElementById('ai-community-grid').innerHTML = resources.ai.community.map(r => createCard(r, 'ai')).join('');
+}
+
+function showTrack(track) {
+  document.querySelectorAll('.track-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + track).classList.add('active');
+  document.querySelector(`[data-track="${track}"]`).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  setTimeout(() => {
+    document.querySelectorAll('#section-' + track + ' .fade-in').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 80);
+    });
+  }, 50);
+}
+
+// Init
+renderGrids();
+const params = new URLSearchParams(window.location.search);
+const trackParam = params.get('track');
+const startTrack = ['design','product','ai'].includes(trackParam) ? trackParam : 'all';
+showTrack(startTrack);
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!-- HERO -->
+<div class="page-hero">
+  <p class="hero-eyebrow">Free for everyone</p>
+  <h1>Resource Hub</h1>
+  <p>Hand-picked tools, guides, and learning materials for every track — curated by the BuildCircle team. No paywalls, no fluff.</p>
+</div>
+
+<!-- TABS -->
+<div class="tab-bar">
+  <button
+    class="tab-btn"
+    [class.active]="activeTab() === 'all'"
+    data-track="all"
+    (click)="setTab('all')">
+    ⭕️ All Resources
+  </button>
+  <button
+    class="tab-btn"
+    [class.active]="activeTab() === 'design'"
+    data-track="design"
+    (click)="setTab('design')">
+    🎨 Design
+  </button>
+  <button
+    class="tab-btn"
+    [class.active]="activeTab() === 'product'"
+    data-track="product"
+    (click)="setTab('product')">
+    📦 Product
+  </button>
+  <button
+    class="tab-btn"
+    [class.active]="activeTab() === 'ai'"
+    data-track="ai"
+    (click)="setTab('ai')">
+    🤖 AI
+  </button>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- ALL VIEW -->
+  @if (activeTab() === 'all') {
+    @for (section of allSections; track section.key) {
+      <div class="all-section">
+        <div class="all-section-header">
+          <span class="all-section-emoji">{{ section.emoji }}</span>
+          <h3 [style.color]="section.color">{{ section.key | titlecase }}</h3>
+        </div>
+        <div class="resource-grid">
+          @for (item of section.items; track item.title) {
+            <a [href]="item.url" target="_blank" class="resource-card" [class]="section.key + '-card'">
+              <div class="card-top">
+                <div class="card-icon" [style.background]="section.color + '18'">{{ item.icon }}</div>
+                <div class="card-arrow">↗</div>
+              </div>
+              <div>
+                <div class="card-title">{{ item.title }}</div>
+                <div class="card-desc">{{ item.desc }}</div>
+              </div>
+              <span class="card-tag" [style.background]="section.color + '12'" [style.color]="section.color">{{ item.tag }}</span>
+            </a>
+          }
+        </div>
+      </div>
+    }
+  }
+
+  <!-- SINGLE TRACK VIEW -->
+  @if (activeTab() !== 'all') {
+    @for (track of tracks; track track.key) {
+      @if (activeTab() === track.key) {
+        <div>
+          <div class="track-header">
+            <div class="track-badge" [style.background]="track.color + '22'">{{ track.emoji }}</div>
+            <div>
+              <h2 [style.color]="track.color">{{ track.title }}</h2>
+              <p>{{ track.subtitle }}</p>
+            </div>
+          </div>
+
+          @for (group of track.groups; track group.label) {
+            <p class="category-label">{{ group.label }}</p>
+            <div class="resource-grid">
+              @for (item of group.items; track item.title) {
+                <a [href]="item.url" target="_blank" class="resource-card" [class]="track.key + '-card'">
+                  <div class="card-top">
+                    <div class="card-icon" [style.background]="track.color + '18'">{{ item.icon }}</div>
+                    <div class="card-arrow">↗</div>
+                  </div>
+                  <div>
+                    <div class="card-title">{{ item.title }}</div>
+                    <div class="card-desc">{{ item.desc }}</div>
+                  </div>
+                  <span class="card-tag" [style.background]="track.color + '12'" [style.color]="track.color">{{ item.tag }}</span>
+                </a>
+              }
+            </div>
+          }
+        </div>
+      }
+    }
+  }
+
+</div>
